@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Available Courses</h1>
+  <div class="card-grid">
+    {% for c in courses %}
+      <div class="card">
+        <h3>{{ c.code }} — {{ c.name }}</h3>
+        <p>{{ c.description }}</p>
+        <p><strong>Instructor:</strong> {{ c.instructor }}</p>
+        <p><strong>Prerequisites:</strong> {{ c.prerequisites|csv if c.prerequisites else "None" }}</p>
+        <p><strong>Capacity:</strong> {{ c.enrolled }}/{{ c.capacity }} {% if c.requires_approval %}(needs approval){% endif %}</p>
+        <a class="btn" href="{{ url_for('course_detail', code=c.code) }}">View</a>
+      </div>
+    {% endfor %}
+  </div>
+
+  <hr>
+  <h2>Quick Student Access</h2>
+  <form class="form" method="get" action="">
+    <label>Enter Student ID to open dashboard</label>
+    <div class="row">
+      <input type="text" name="student_id" placeholder="e.g., S1001" required>
+      <button class="btn" formaction="{{ url_for('student_dashboard', student_id='S1001') }}" onclick="this.form.action=this.getAttribute('formaction').replace('S1001', document.querySelector('[name=student_id]').value)">Open</button>
+    </div>
+    <p class="hint">Seeded IDs: S1001 (completed CS101), S1002 (new)</p>
+  </form>
+{% endblock %}

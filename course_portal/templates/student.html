@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Welcome, {{ student.name }} ({{ student.student_id }})</h1>
+
+  <div class="two-col">
+    <section>
+      <h2>Your Enrollments</h2>
+      {% if student.enrollments %}
+        <ul class="list">
+          {% for code in student.enrollments %}
+            <li>{{ code }}</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No current enrollments.</p>
+      {% endif %}
+
+      <h3>Completed Courses</h3>
+      <p>{{ student.completed|csv if student.completed else "None" }}</p>
+
+      <h2>Make a Registration</h2>
+      <form class="form" method="post" action="{{ url_for('register') }}">
+        <input type="hidden" name="student_id" value="{{ student.student_id }}">
+        <label>Select Course</label>
+        <select name="course_code" required>
+          {% for c in courses %}
+            <option value="{{ c.code }}">{{ c.code }} — {{ c.name }}</option>
+          {% endfor %}
+        </select>
+        <button class="btn" type="submit">Request / Enroll</button>
+      </form>
+    </section>
+    <aside>
+      <h2>Your Requests</h2>
+      {% if registrations %}
+        <ul class="list">
+          {% for r in registrations %}
+            <li>
+              <strong>{{ r.course_code }}</strong> — <em>{{ r.status }}</em>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No requests yet.</p>
+      {% endif %}
+    </aside>
+  </div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>{{ course.code }} — {{ course.name }}</h1>
+  <p>{{ course.description }}</p>
+  <p><strong>Instructor:</strong> {{ course.instructor }}</p>
+  <p><strong>Prerequisites:</strong> {{ course.prerequisites|csv if course.prerequisites else "None" }}</p>
+  <p><strong>Capacity:</strong> {{ course.enrolled }}/{{ course.capacity }}</p>
+  <p><strong>Requires Approval:</strong> {{ "Yes" if course.requires_approval else "No" }}</p>
+  <a class="btn" href="{{ url_for('home') }}">Back</a>
+{% endblock %}

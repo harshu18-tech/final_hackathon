@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Instructor: {{ name }}</h1>
+
+  <div class="two-col">
+    <section>
+      <h2>Pending Requests</h2>
+      {% if pending %}
+        <ul class="list">
+          {% for r in pending %}
+            <li class="pending">
+              <strong>{{ r.student_id }}</strong> → {{ r.course_code }}
+              <form class="inline" method="post" action="{{ url_for('instructor_decision') }}">
+                <input type="hidden" name="name" value="{{ name }}">
+                <input type="hidden" name="reg_id" value="{{ r._id }}">
+                <button class="btn small" name="action" value="approve">Approve</button>
+                <button class="btn small danger" name="action" value="reject">Reject</button>
+              </form>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No pending requests.</p>
+      {% endif %}
+    </section>
+    <aside>
+      <h2>Recent Decisions</h2>
+      <h3>Approved</h3>
+      <ul class="list">
+        {% for r in approved %}
+          <li>{{ r.student_id }} → {{ r.course_code }}</li>
+        {% endfor %}
+      </ul>
+      <h3>Rejected</h3>
+      <ul class="list">
+        {% for r in rejected %}
+          <li>{{ r.student_id }} → {{ r.course_code }}</li>
+        {% endfor %}
+      </ul>
+    </aside>
+  </div>
+{% endblock %}
